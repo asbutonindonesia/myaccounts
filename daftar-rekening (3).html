@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Rekening - Fahrur Rozi</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+  :root{--line:rgba(15,23,42,.1);--txt:#0f172a;--mut:#64748b}
+  html,body{background:#fff}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);margin:0;overflow-x:hidden}
+  .aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+  .b1{width:300px;height:300px;background:#c7d2fe;top:-90px;left:-90px}
+  .b2{width:260px;height:260px;background:#fbcfe8;top:35%;right:-90px;animation-delay:-5s;animation-duration:19s}
+  .b3{width:320px;height:320px;background:#a7f3d0;bottom:-120px;left:15%;animation-delay:-9s;animation-duration:22s}
+  @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.15)}100%{transform:translate(-30px,60px) scale(.95)}}
+  .wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:18px 14px 70px}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#6366f1,#ec4899);box-shadow:0 6px 18px rgba(99,102,241,.4)}
+  .top h1{font-size:1.05rem;font-weight:700;margin:0;line-height:1.2;color:var(--txt)}
+  .top small{color:var(--mut)}
+  .wa{margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#22c55e;
+    text-decoration:none;font-size:1.25rem;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;color:var(--mut);border:1px solid var(--line);
+    background:rgba(255,255,255,.75);border-radius:50px;padding:4px 10px;margin-bottom:12px}
+  .row-i{--c:#475569;--t:#1e293b;position:relative;display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;
+    border-radius:16px;background:var(--g);color:var(--t);border:1px solid rgba(255,255,255,.8);overflow:hidden;
+    box-shadow:0 8px 18px -10px rgba(15,23,42,.25);
+    opacity:0;transform:translateY(14px);transition:opacity .5s,transform .35s,box-shadow .3s}
+  .row-i.show{opacity:1;transform:none}
+  .row-i.show:hover{transform:translateY(-3px);box-shadow:0 14px 24px -10px rgba(15,23,42,.3)}
+  .row-i::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+    background:radial-gradient(180px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.6),transparent 70%)}
+  .row-i:hover::after{opacity:1}
+  .wm{position:absolute;right:-6px;bottom:-16px;font-size:88px;line-height:1;color:var(--c);opacity:.09;transform:rotate(-12deg);
+    pointer-events:none;transition:transform .5s ease,opacity .3s}
+  .row-i:hover .wm{transform:rotate(-4deg) scale(1.12);opacity:.14}
+  .ico,.info,.acts{position:relative;z-index:1}
+  .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:rgba(255,255,255,.7);font-size:1.05rem}
+  .info{min-width:0;flex:1}
+  .nm{font-weight:600;font-size:.9rem;line-height:1.2}
+  .nm em{font-style:normal;opacity:.75;font-weight:400;font-size:.72rem;margin-left:4px}
+  .no{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;letter-spacing:.6px;cursor:pointer;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;transition:opacity .2s}
+  .no:hover{opacity:.8;text-decoration:underline}
+  .br{font-size:.68rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acts{display:flex;gap:6px;flex:none}
+  .ib{position:relative;overflow:hidden;width:36px;height:36px;border-radius:11px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);
+    color:var(--c);display:grid;place-items:center;text-decoration:none;font-size:.9rem;transition:transform .15s,background .2s,color .2s}
+  .ib:hover{background:#fff;color:var(--c);transform:translateY(-2px)}
+  .ib:active{transform:scale(.92)}
+  .ib.go{background:#fff;border-color:#fff;color:var(--c)}
+  .ib.tb{width:84px;padding:0;gap:6px;font-size:.78rem;font-weight:600;grid-auto-flow:column;justify-content:center;align-content:center}
+  .ripple{position:absolute;border-radius:50%;background:rgba(100,116,139,.35);transform:scale(0);animation:rip .55s linear;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .sep{display:flex;align-items:center;gap:10px;margin:18px 2px 10px;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mut);
+    opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .5s}
+  .sep.show{opacity:1;transform:none}
+  .sep:first-child{margin-top:4px}
+  .sep i{color:var(--c);font-size:.85rem}
+  .sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .hint{font-size:.7rem;color:var(--mut);text-align:center;margin-top:12px;line-height:1.5}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,100px);background:#0f172a;color:#fff;padding:9px 18px;
+    border-radius:50px;font-size:.82rem;font-weight:600;box-shadow:0 10px 28px rgba(15,23,42,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);z-index:99;white-space:nowrap}
+  #toast.on{transform:translate(-50%,0)}
+  #toast i{color:#22c55e;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="aura"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<div class="wrap">
+  <div class="top">
+    <div class="avatar">FR</div>
+    <div><h1>FAHRUR ROZI</h1><small>Daftar Rekening Pembayaran</small></div>
+    <a class="wa" href="https://wa.me/6285236517774" target="_blank" rel="noopener" title="Chat WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+  <div class="chip"><i class="fa-solid fa-coins"></i> IDR - Indonesian Rupiah</div>
+  <div id="list"></div>
+  <p class="hint"><i class="fa-solid fa-hand-pointer me-1"></i>Ketuk nomor untuk menyalin. Tombol <i class="fa-solid fa-arrow-up-right-from-square"></i> menyalin nomor &amp; membuka aplikasi (Android &amp; iPhone).</p>
+</div>
+<div id="toast"><i class="fa-solid fa-circle-check"></i><span></span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+var DATA = [
+  {g:["Bank &amp; Wallet","fa-solid fa-building-columns","#0a6ebd"], c:"#0060af", bg:"linear-gradient(135deg,#dbeafe,#bae6fd)", icon:"fa-solid fa-building-columns", code:"014", name:"Bank Central Asia", num:"1851225922", branch:"Menteng, Jakarta Pusat",
+   app:"BCA mobile", pkg:"com.bca", ios:"bcamobile://", store:"https://apps.apple.com/id/search?term=BCA%20mobile"},
+  {c:"#003d79", bg:"linear-gradient(135deg,#dbeafe,#fde9b0)", icon:"fa-solid fa-landmark", code:"008", name:"Bank Mandiri", num:"1400022641444", branch:"Kebayoran Baru, Jakarta Selatan",
+   app:"Livin' by Mandiri", pkg:"id.bmri.livin", ios:"livinbymandiri://", store:"https://apps.apple.com/id/search?term=Livin%20by%20Mandiri"},
+  {c:"#b45f00", bg:"linear-gradient(135deg,#fff1c2,#ffe08a)", icon:"fa-solid fa-piggy-bank", code:"542", name:"Bank Jago", num:"104768491245", branch:"Setiabudi, Jakarta Selatan",
+   app:"Jago", pkg:"com.jago.digitalBanking", ios:"jago://", store:"https://apps.apple.com/id/search?term=Bank%20Jago"},
+  {c:"#b91c1c", bg:"linear-gradient(135deg,#dbe4fb,#fbd5d8)", icon:"fa-solid fa-bolt", code:"", name:"BI-FAST", branch:"Ketuk ikon HP atau email untuk menyalin",
+   opts:[{l:"Nomor HP", i:"fa-solid fa-phone", v:"085236517774"},{l:"Email", i:"fa-solid fa-envelope", v:"jabrick77@gmail.com"}]},
+  {c:"#0b7fa8", bg:"linear-gradient(135deg,#cdf3fb,#d3e8fc)", icon:"fa-solid fa-wallet", code:"", name:"E-Wallet", branch:"Ketuk untuk salin nomor & buka aplikasi",
+   opts:[{l:"Gopay", i:"fa-solid fa-mobile-screen-button", c:"#0094b8", v:"085236517774", pkg:"com.gojek.app", ios:"gojek://", store:"https://apps.apple.com/id/search?term=Gojek"},
+         {l:"Dana", i:"fa-solid fa-circle-dollar-to-slot", c:"#118eea", v:"085236517774", pkg:"id.dana", ios:"dana://", store:"https://apps.apple.com/id/search?term=DANA"}]},
+  {g:["Crypto","fa-brands fa-bitcoin","#f7931a"], c:"#d97706", bg:"linear-gradient(135deg,#ffe8cc,#ffd9a6)", icon:"fa-brands fa-bitcoin", code:"", name:"Bitcoin", num:"bc1qah5kxy7eq2zw8uga6h9eqfla0pjnd3t5kprxjc", branch:"Jaringan BTC (bech32)", btc:true}
+];
+
+var list = document.getElementById("list");
+DATA.forEach(function(d, i){
+  var idx=i;
+  if(d.g){
+    var sp=document.createElement("div");
+    sp.className="sep"; sp.style.setProperty("--c", d.g[2]);
+    sp.innerHTML='<i class="'+d.g[1]+'"></i>'+d.g[0];
+    list.appendChild(sp);
+  }
+  if(d.opts){
+    var o=document.createElement("div");
+    o.className="row-i"; o.style.setProperty("--c", d.c); o.style.setProperty("--g", d.bg||d.c); if(d.t) o.style.setProperty("--t", d.t);
+    var oh='<i class="wm '+d.icon+'"></i><div class="ico"><i class="'+d.icon+'"></i></div><div class="info"><div class="nm">'+d.name+'</div><div class="br">'+d.branch+'</div></div><div class="acts">';
+    d.opts.forEach(function(x,k){
+      if(x.pkg) oh+='<button class="ib go tb" style="--c:'+x.c+'" data-app="'+idx+'" data-o="'+k+'" title="Salin & buka '+x.l+'"><i class="'+x.i+'"></i>'+x.l+'</button>';
+      else oh+='<button class="ib go" data-copy="'+x.v+'" data-msg="'+x.l+' disalin" title="Salin '+x.l+'"><i class="'+x.i+'"></i></button>';
+    });
+    o.innerHTML=oh+'</div>';
+    list.appendChild(o);
+    return;
+  }
+  var shown = d.btc ? d.num.slice(0,10) + "…" + d.num.slice(-8) : d.num;
+  var h = '<i class="wm '+d.icon+'"></i><div class="ico"><i class="' + d.icon + '"></i></div><div class="info">' +
+    '<div class="nm">' + d.name + (d.code ? '<em>(' + d.code + ')</em>' : '') + '</div>' +
+    (d.num ? '<div class="no" data-copy="' + d.num + '" title="Ketuk untuk salin">' + shown + '</div>' : '') +
+    '<div class="br">' + d.branch + '</div></div><div class="acts">';
+  if (d.wa) h += '<a class="ib" target="_blank" rel="noopener" href="https://wa.me/6285236517774" title="Tanya nomor"><i class="fa-brands fa-whatsapp"></i></a>';
+  if (d.num) h += '<button class="ib" data-copy="' + d.num + '" title="Salin"><i class="fa-regular fa-copy"></i></button>';
+  if (d.pkg) h += '<button class="ib go" data-app="' + i + '" title="Buka ' + d.app + '"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>';
+  h += '</div>';
+  var el = document.createElement("div");
+  el.className = "row-i"; el.style.setProperty("--c", d.c); el.style.setProperty("--g", d.bg||d.c); if(d.t) el.style.setProperty("--t", d.t); el.innerHTML = h;
+  list.appendChild(el);
+});
+
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("show"); io.unobserve(e.target);} });
+},{threshold:.1});
+document.querySelectorAll(".sep").forEach(function(x){ io.observe(x); });
+document.querySelectorAll(".row-i").forEach(function(r,i){
+  r.style.transitionDelay=(i*70)+"ms"; io.observe(r);
+  r.addEventListener("mousemove", function(e){
+    var b=r.getBoundingClientRect(); r.style.setProperty("--x",(e.clientX-b.left)+"px"); r.style.setProperty("--y",(e.clientY-b.top)+"px");
+  });
+});
+
+document.addEventListener("click", function(e){
+  var b = e.target.closest(".ib"); if(!b) return;
+  var r=b.getBoundingClientRect(), s=Math.max(r.width,r.height), el=document.createElement("span");
+  el.className="ripple"; el.style.width=el.style.height=s+"px";
+  el.style.left=(e.clientX-r.left-s/2)+"px"; el.style.top=(e.clientY-r.top-s/2)+"px";
+  b.appendChild(el); setTimeout(function(){el.remove();},600);
+});
+
+var toast=document.getElementById("toast"), tt;
+function showToast(msg){
+  toast.querySelector("span").textContent=msg; toast.classList.add("on");
+  clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove("on");},2200);
+}
+function copyText(t){
+  return new Promise(function(res){
+    function fallback(){
+      var a=document.createElement("textarea"); a.value=t; a.style.position="fixed"; a.style.opacity="0";
+      document.body.appendChild(a); a.select();
+      try{document.execCommand("copy");}catch(e){}
+      a.remove(); res();
+    }
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(res, fallback); }
+    else fallback();
+  });
+}
+
+function openApp(d){
+  var ua=navigator.userAgent, isAndroid=/Android/i.test(ua),
+      isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var playUrl="https://play.google.com/store/apps/details?id="+d.pkg;
+  if(isAndroid){
+    window.location.href="intent:#Intent;package="+d.pkg+";S.browser_fallback_url="+encodeURIComponent(playUrl)+";end";
+  } else if(isIOS){
+    var t=Date.now();
+    window.location.href=d.ios;
+    setTimeout(function(){ if(!document.hidden && Date.now()-t<2500){ window.open(d.store,"_blank"); } },1500);
+  } else {
+    showToast("Buka dari HP Android / iPhone");
+  }
+}
+
+document.addEventListener("click", function(e){
+  var c=e.target.closest("[data-copy]");
+  if(c){ copyText(c.getAttribute("data-copy")).then(function(){ showToast(c.getAttribute("data-msg")||"Berhasil disalin"); }); return; }
+  var a=e.target.closest("[data-app]");
+  if(a){
+    var d=DATA[+a.getAttribute("data-app")], o=a.getAttribute("data-o");
+    if(o!==null){ var x=d.opts[+o]; d=Object.assign({}, x, {num:x.v, app:x.l}); }
+    var go=function(){ showToast((d.num?"Disalin · ":"")+"Membuka "+d.app+"..."); setTimeout(function(){openApp(d);},700); };
+    if(d.num) copyText(d.num).then(go); else go();
+  }
+});
+</script>
+</body>
+</html>
